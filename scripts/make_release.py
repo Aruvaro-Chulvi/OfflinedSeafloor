@@ -33,28 +33,29 @@ def main():
         src, pid = spec.rsplit(":", 1)
         src = Path(src)
         size = src.stat().st_size
-        whole = hashlib.md5()
+        # SHA-256 además de MD5 (auditoría de Offlined 2026-12-08, D5): Offlined comprueba SHA-256 si está y MD5 si no, así las versiones antiguas siguen funcionando
+        whole, whole256 = hashlib.md5(), hashlib.sha256()
         parts = []
         with open(src, "rb") as f:
             n = 0
             while True:
                 n += 1
                 name = src.name if size < PART else f"{src.name}.part{n}"
-                ph, done = hashlib.md5(), 0
+                ph, ph256, done = hashlib.md5(), hashlib.sha256(), 0
                 with open(OUT / name, "wb") as o:
                     while done < (size if size < PART else PART):
                         b = f.read(min(8 << 20, PART - done))
                         if not b:
                             break
-                        o.write(b); ph.update(b); whole.update(b); done += len(b)
+                        o.write(b); ph.update(b); ph256.update(b); whole.update(b); whole256.update(b); done += len(b)
                 if done == 0:
                     (OUT / name).unlink()
                     break
-                parts.append({"name": name, "size": done, "md5": ph.hexdigest()})
+                parts.append({"name": name, "size": done, "md5": ph.hexdigest(), "sha256": ph256.hexdigest()})
                 if size < PART or f.tell() >= size:
                     break
         packs.append({"id": pid, "maxzoom": maxzoom(src), "file": src.name, "size": size,
-                      "md5": whole.hexdigest(), "parts": parts})
+                      "md5": whole.hexdigest(), "sha256": whole256.hexdigest(), "parts": parts})
         print(pid, src.name, size, len(parts), "trozo(s)")
     manifest = {
         "name": "Offlined Seafloor", "version": tag,
