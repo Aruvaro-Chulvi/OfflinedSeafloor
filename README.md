@@ -1,15 +1,11 @@
-# 🌊 Offlined Seafloor
+# Offlined Seafloor
+
+**English** · [Español](README.es.md)
 
 ![Offlined Seafloor — the ocean floor, offline: the western Pacific and the Challenger Deep](.github/social-preview.png)
 
 **The relief of the ocean floor, offline.**
 By **Álvaro C. Chulvi** · a project of **[Offlined](https://www.offlined.org)**
-
-[English](#english) · [Español](#español)
-
----
-
-## English
 
 Offlined Seafloor is the data behind **World → Seas & Oceans → Explore** in
 [Offlined](https://www.offlined.org), the app that brings Wikipedia, maps and AI to your computer without
@@ -33,13 +29,13 @@ internet. It publishes two things:
 > ⚠️ **Not for navigation.** GEBCO data must not be used for navigation or for any purpose involving
 > safety at sea.
 
-### In Offlined
+## In Offlined
 
 Offlined downloads the package from the latest release (it reads [`manifest.json`](manifest.json):
 files, sizes and MD5). Packages larger than 2 GiB are published in parts and joined after download.
 If you already have the file, choose it with *I already have it: choose file*.
 
-### Rebuild it
+## Rebuild it
 
 The scripts in [`scripts/`](scripts) rebuild everything from the original sources (Python 3.11,
 `pip install -r scripts/requirements.txt`, ~25 GB free):
@@ -60,52 +56,28 @@ python make_release.py gebco-2026 work/seafloor-gebco2026-z6.pmtiles:std work/se
 `make_release.py` splits large packages, computes the MD5s and writes `manifest.json`; upload the files
 of `work/release/` (manifest included) to a release named after the tag.
 
-### Credits
+## Reporting problems
+
+Found a problem with the packages, the undersea feature names or their Wikipedia links?
+[Open an issue](../../issues/new/choose) on GitHub.
+
+## Credits
 
 See [NOTICE.md](NOTICE.md). Bathymetry: *GEBCO Compilation Group (2026) GEBCO 2026 Grid*.
 Names: *IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net*. Offlined Seafloor is not
 endorsed by GEBCO, the IHO or the IOC.
 
----
+## Part of the Offlined ecosystem
 
-## Español
+Offlined is a desktop app fed by several open repositories; the [ecosystem page](https://www.offlined.org/en/ecosystem/) shows how they fit together.
 
-Offlined Seafloor son los datos de **Mundo → Mares y Océanos → Explorar** en
-[Offlined](https://www.offlined.org), la app que lleva Wikipedia, mapas e IA a tu ordenador sin internet.
-Publica dos cosas:
-
-- **`seafloor-gebco2026-z*.pmtiles`** (en [Releases](../../releases)): la altitud de todo el planeta,
-  tierra y mar, de la cuadrícula **GEBCO 2026**, reproyectada a Web Mercator y guardada como teselas
-  raster-dem [PMTiles](https://github.com/protomaps/PMTiles) (codificación Terrarium, WebP sin pérdida,
-  512 px, metros enteros). Cualquier librería de mapas que lea altitud Terrarium (MapLibre GL, por
-  ejemplo) puede pintarla como color por profundidad, sombreado o relieve 3D.
-- **[`data/seafloor_features.json`](data/seafloor_features.json)**: los **5.311 relieves submarinos con
-  nombre** del nomenclátor IHO-IOC GEBCO (fosas, dorsales, montes submarinos, cañones, cuencas…) con su
-  geometría, su profundidad medida en la cuadrícula y, en 839 de ellos, su nombre y su artículo exacto
-  de Wikipedia en 10 idiomas, desde Wikidata.
-
-| Paquete | Zoom | Resolución en el ecuador | Tamaño |
-|---|---|---|---:|
-| Estándar | 0–6 | ~2,4 km por píxel | 668 MB |
-| Detalle | 0–7 | ~1,2 km por píxel | 2,1 GB (2 trozos) |
-
-> ⚠️ **No apto para navegar.** Los datos de GEBCO no deben usarse para la navegación ni para nada que
-> tenga que ver con la seguridad en el mar.
-
-### En Offlined
-
-Offlined descarga el paquete de la última release (lee [`manifest.json`](manifest.json): archivos,
-tamaños y MD5). Los paquetes de más de 2 GiB se publican en trozos y se unen al descargarlos. Si ya
-tienes el archivo, elígelo con *Ya lo tengo: elegir archivo*.
-
-### Regenerarlo
-
-Los scripts de [`scripts/`](scripts) lo rehacen todo desde las fuentes originales (los pasos están
-arriba, en inglés). `make_release.py` parte los paquetes grandes, calcula los MD5 y escribe
-`manifest.json`; los archivos de `work/release/` (con el manifest) se suben a una release con ese tag.
-
-### Créditos
-
-Ver [NOTICE.md](NOTICE.md). Batimetría: *GEBCO Compilation Group (2026) GEBCO 2026 Grid*. Nombres:
-*IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net*. Offlined Seafloor no está avalado
-por GEBCO, la OHI ni la COI.
+- [Offlined](https://github.com/Aruvaro-Chulvi/OFFLINED) — the desktop app itself (README and issues).
+- [Offlined Addons](https://github.com/Aruvaro-Chulvi/OfflinedAddons) — add-ons and their SDK, for the app's **Addons** menu.
+- [Offlined Guided Tours](https://github.com/Aruvaro-Chulvi/OfflinedTours) — guided tours for **Wiki Flight**.
+- [Offlined Landmarks 3D](https://github.com/Aruvaro-Chulvi/OfflinedLandmarks3D) — 3D landmarks for **Wiki Flight**.
+- [Offlined Sea 3D Models](https://github.com/Aruvaro-Chulvi/OfflinedSea3DModels) — 3D shipwrecks and reefs for **Wiki Submarine**.
+- [Offlined Sea Charts](https://github.com/Aruvaro-Chulvi/OfflinedSeaCharts) — OpenStreetMap lighthouses, buoys and beacons for **Seas and Oceans**.
+- [Offlined Seafloor](https://github.com/Aruvaro-Chulvi/OfflinedSeafloor) (this repository) — GEBCO seafloor relief for **Seas and Oceans**.
+- [WikiClassroom](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom) — interactive school courses for **WikiClassroom** (*WikiAula* in the Spanish app).
+- [WikiTrees](https://github.com/Aruvaro-Chulvi/OfflinedWikiTrees) — Wikipedia topic trees for **WikiTrees** (*WikiÁrboles* in the Spanish app).
+- [offlined.org](https://www.offlined.org/) — the website: downloads, guides and news.
